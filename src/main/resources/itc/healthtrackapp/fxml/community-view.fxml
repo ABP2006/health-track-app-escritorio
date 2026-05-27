@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="itc.healthtrackapp.controller.CommunityController"
+            styleClass="content-scroll"
+            fitToWidth="true"
+            hbarPolicy="NEVER">
+
+    <VBox styleClass="content-body">
+
+        <!-- HEADER -->
+        <VBox styleClass="page-header" spacing="4">
+            <Label text="Comunidad" styleClass="page-title"/>
+            <Label text="Comparte, aprende y apóyate con otras personas" styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- === BUSCADOR + FILTRO === -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField"
+                       promptText="Buscar en la comunidad..."
+                       styleClass="search-field"
+                       HBox.hgrow="ALWAYS"
+                       maxWidth="Infinity"/>
+            <ComboBox fx:id="categoryCombo"
+                      promptText="Todas las categorías"
+                      styleClass="combo-box"
+                      style="-fx-pref-width: 200px;"/>
+        </HBox>
+
+        <!-- === NUEVA PUBLICACIÓN === -->
+        <VBox styleClass="card" spacing="14">
+            <Label text="NUEVA PUBLICACIÓN" styleClass="card-header-label"/>
+            <Separator/>
+
+            <TextArea fx:id="newPostField"
+                      promptText="Comparte tu experiencia, pregunta o consejo con la comunidad..."
+                      styleClass="text-area"
+                      prefRowCount="3"
+                      wrapText="true"
+                      maxWidth="Infinity"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <ComboBox fx:id="postTagCombo"
+                          promptText="Categoría del post"
+                          styleClass="combo-box"
+                          style="-fx-pref-width: 220px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Publicar" styleClass="btn-primary" onAction="#onPublishPost"/>
+            </HBox>
+        </VBox>
+
+        <!-- === PUBLICACIONES === -->
+        <VBox styleClass="card" spacing="0">
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 0 0 14 0;">
+                <Label text="PUBLICACIONES RECIENTES" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="postsCountLabel" text="24 publicaciones" styleClass="post-time"/>
+            </HBox>
+            <Separator/>
+
+            <VBox fx:id="postsList" spacing="0"/>
+        </VBox>
+
+        <!-- Cargar más -->
+        <Button text="Cargar más publicaciones" styleClass="btn-secondary"
+                maxWidth="Infinity"
+                style="-fx-padding: 14 0;"/>
+
+    </VBox>
+</ScrollPane>

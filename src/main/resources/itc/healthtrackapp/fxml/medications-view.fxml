@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="itc.healthtrackapp.controller.MedicationsController"
+            styleClass="content-scroll"
+            fitToWidth="true"
+            hbarPolicy="NEVER">
+
+    <VBox styleClass="content-body">
+
+        <!-- HEADER -->
+        <VBox styleClass="page-header" spacing="4">
+            <HBox alignment="CENTER_LEFT">
+                <VBox spacing="4">
+                    <Label text="Medicamentos" styleClass="page-title"/>
+                    <Label text="Tus medicamentos y recordatorios del día" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Agregar medicamento" styleClass="btn-primary" onAction="#onAddMedication"/>
+            </HBox>
+        </VBox>
+
+        <!-- === RECORDATORIOS DE HOY === -->
+        <VBox styleClass="card" spacing="14">
+            <Label text="PARA HOY" styleClass="card-header-label"/>
+            <Separator/>
+
+            <VBox fx:id="todayMedsList" spacing="10"/>
+
+            <VBox fx:id="emptyTodayMsg" alignment="CENTER" spacing="8"
+                  visible="false" style="-fx-padding: 20 0;">
+                <FontIcon iconLiteral="fas-check-circle" iconSize="36"/>
+                <Label text="¡Todo al día!" styleClass="post-author"/>
+                <Label text="No tienes medicamentos pendientes hoy" styleClass="post-time"/>
+            </VBox>
+        </VBox>
+
+        <!-- === MIS MEDICAMENTOS === -->
+        <VBox styleClass="card" spacing="14">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="TODOS MIS MEDICAMENTOS" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="totalMedsLabel" text="3 medicamentos" styleClass="badge-info"/>
+            </HBox>
+            <Separator/>
+            <VBox fx:id="allMedsList" spacing="10"/>
+        </VBox>
+
+        <!-- === FORMULARIO: AGREGAR MEDICAMENTO (oculto por defecto) === -->
+        <VBox fx:id="addMedForm" styleClass="card" spacing="18"
+              visible="false" managed="false">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="NUEVO MEDICAMENTO" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Cerrar" styleClass="btn-secondary"
+                        onAction="#onHideForm"
+                        style="-fx-padding: 4 10;"/>
+            </HBox>
+            <Separator/>
+
+            <!-- Nombre y dosis -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Nombre del medicamento" styleClass="form-label"/>
+                    <TextField fx:id="medNameField"
+                               promptText="Ej: Metformina"
+                               styleClass="text-field"
+                               maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Dosis" styleClass="form-label"/>
+                    <TextField fx:id="medDoseField"
+                               promptText="Ej: 500 mg"
+                               styleClass="text-field"
+                               maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Frecuencia y horario -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Frecuencia" styleClass="form-label"/>
+                    <ComboBox fx:id="medFreqCombo"
+                              promptText="Seleccionar..."
+                              styleClass="combo-box"
+                              maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Hora de toma" styleClass="form-label"/>
+                    <TextField fx:id="medTimeField"
+                               promptText="Ej: 8:00 AM"
+                               styleClass="text-field"
+                               maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Fecha inicio / fin -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Fecha de inicio" styleClass="form-label"/>
+                    <DatePicker fx:id="medStartDate" styleClass="date-picker" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Fecha de fin (opcional)" styleClass="form-label"/>
+                    <DatePicker fx:id="medEndDate" styleClass="date-picker" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Error label -->
+            <Label fx:id="medErrorLabel" text="" styleClass="error-label"
+                   visible="false" wrapText="true" maxWidth="Infinity"/>
+
+            <!-- Botones -->
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <Button text="Consultar OpenFDA" styleClass="btn-secondary" onAction="#onSearchOpenFda"/>
+                <Button text="Cancelar" styleClass="btn-secondary" onAction="#onHideForm"/>
+                <Button text="Guardar medicamento" styleClass="btn-primary" onAction="#onSaveMedication"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

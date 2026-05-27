@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="itc.healthtrackapp.controller.LinkedPatientsController"
+            styleClass="content-scroll"
+            fitToWidth="true"
+            hbarPolicy="NEVER">
+    <VBox styleClass="content-body">
+        <VBox styleClass="page-header" spacing="4">
+            <Label fx:id="titleLabel" text="Pacientes vinculados" styleClass="page-title"/>
+            <Label fx:id="subtitleLabel" text="Agrega un paciente usando su código HealthTrack" styleClass="page-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="14">
+            <Label text="VINCULAR PACIENTE" styleClass="card-header-label"/>
+            <Separator/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="patientCodeField" promptText="Ej: HT-CAR-1234" styleClass="text-field"
+                           HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button fx:id="linkButton" text="Vincular" styleClass="btn-primary" onAction="#onLinkPatient"/>
+            </HBox>
+            <Label fx:id="messageLabel" text="" styleClass="error-label" visible="false" managed="false" wrapText="true"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="14">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="MIS PACIENTES" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="countLabel" text="0 pacientes" styleClass="badge-info"/>
+            </HBox>
+            <Separator/>
+            <VBox fx:id="patientsList" spacing="10"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

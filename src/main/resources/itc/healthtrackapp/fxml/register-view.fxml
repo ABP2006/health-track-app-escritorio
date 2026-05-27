@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="itc.healthtrackapp.controller.RegisterController"
+           styleClass="login-root"
+           prefWidth="1100" prefHeight="720">
+
+    <VBox alignment="CENTER" spacing="28">
+
+        <!-- LOGO -->
+        <VBox alignment="CENTER" spacing="6">
+            <FontIcon iconLiteral="fas-heartbeat" iconSize="40"/>
+            <Label text="HealthTrack Community" styleClass="login-app-title"/>
+        </VBox>
+
+        <!-- TARJETA REGISTRO -->
+        <VBox styleClass="login-card" spacing="14"
+              style="-fx-max-width: 560px; -fx-min-width: 520px;">
+
+            <Label text="Crear cuenta" styleClass="login-section-title"/>
+            <Label text="Llena tus datos para empezar" styleClass="login-app-sub"
+                   style="-fx-padding: 0 0 4 0;"/>
+
+            <!-- TIPO DE CUENTA -->
+            <VBox spacing="8">
+                <Label text="Soy..." styleClass="form-label"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <ToggleButton fx:id="btnPaciente" text="Paciente"
+                                  styleClass="toggle-button"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="btnMedico"   text="Médico"
+                                  styleClass="toggle-button"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="btnFamiliar" text="Familiar"
+                                  styleClass="toggle-button"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="btnAdmin" text="Admin"
+                                  styleClass="toggle-button"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Label fx:id="roleComingSoonLabel"
+                       text="Próximamente disponible para médicos y familiares."
+                       styleClass="post-time"
+                       visible="false" managed="false"
+                       wrapText="true" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Nombre completo" styleClass="form-label"/>
+                <TextField fx:id="nameField"
+                           promptText="Ej: Carlos Mendoza"
+                           styleClass="text-field"
+                           maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- DATOS CLINICOS SOLO PARA PACIENTE -->
+            <VBox fx:id="patientFieldsBox" spacing="14">
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Edad" styleClass="form-label"/>
+                        <TextField fx:id="ageField"
+                                   promptText="65"
+                                   styleClass="text-field"
+                                   maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Sexo" styleClass="form-label"/>
+                        <ComboBox fx:id="sexCombo"
+                                  promptText="Seleccionar..."
+                                  styleClass="combo-box"
+                                  maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Estatura (cm)" styleClass="form-label"/>
+                        <TextField fx:id="heightField"
+                                   promptText="170"
+                                   styleClass="text-field"
+                                   maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Condición principal" styleClass="form-label"/>
+                        <ComboBox fx:id="conditionCombo"
+                                  promptText="Seleccionar..."
+                                  styleClass="combo-box"
+                                  maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="6">
+                    <Label text="Ciudad" styleClass="form-label"/>
+                    <TextField fx:id="cityField"
+                               promptText="Celaya"
+                               styleClass="text-field"
+                               maxWidth="Infinity"/>
+            </VBox>
+
+            <!--<VBox spacing="6">
+                    <Label text="Condición principal" styleClass="form-label"/>
+                    <ComboBox fx:id="conditionCombo"
+                              promptText="Seleccionar..."
+                              styleClass="combo-box"
+                              maxWidth="Infinity"/>
+            </VBox>-->
+
+            <!-- EMAIL -->
+            <VBox spacing="6">
+                <Label text="Correo electrónico" styleClass="form-label"/>
+                <TextField fx:id="emailField"
+                           promptText="tu@correo.com"
+                           styleClass="text-field"
+                           maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- CONTRASEÑA -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Contraseña" styleClass="form-label"/>
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Mínimo 6 caracteres"
+                                   styleClass="password-field"
+                                   maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Confirmar contraseña" styleClass="form-label"/>
+                    <PasswordField fx:id="confirmPasswordField"
+                                   promptText="Repetir contraseña"
+                                   styleClass="password-field"
+                                   maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- ERROR -->
+            <Label fx:id="errorLabel"
+                   text=""
+                   styleClass="error-label"
+                   visible="false"
+                   wrapText="true"
+                   maxWidth="Infinity"/>
+
+            <!-- BOTÓN REGISTRARSE -->
+            <Button fx:id="registerButton"
+                    text="Crear mi cuenta"
+                    styleClass="btn-primary"
+                    onAction="#onRegister"
+                    maxWidth="Infinity"
+                    style="-fx-padding: 13 0; -fx-font-size: 16px;"/>
+
+            <!-- LINK A LOGIN -->
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="¿Ya tienes cuenta?" styleClass="login-app-sub"/>
+                <Button text="Inicia sesión"
+                        onAction="#onGoToLogin"
+                        styleClass="login-link"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+</StackPane>

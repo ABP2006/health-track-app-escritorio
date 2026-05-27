@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="itc.healthtrackapp.controller.HomeController"
+            styleClass="content-scroll"
+            fitToWidth="true"
+            hbarPolicy="NEVER">
+
+    <VBox styleClass="content-body">
+
+        <!-- ======== ENCABEZADO ======== -->
+        <VBox styleClass="page-header" spacing="2">
+            <Label fx:id="dateLabel" text="Miércoles, 6 de mayo" styleClass="greeting-date"/>
+            <Label fx:id="greetingLabel" text="Buenas tardes, Carlos" styleClass="greeting-name"/>
+        </VBox>
+
+        <!-- ======== TARJETA RESUMEN (VITALES) ======== -->
+        <VBox styleClass="card" spacing="16">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="RESUMEN DE HOY" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusBadge" text="Estable" styleClass="badge-ok"/>
+            </HBox>
+
+            <HBox spacing="14">
+                <!-- Pulso -->
+                <VBox styleClass="vital-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <FontIcon iconLiteral="fas-heartbeat" iconSize="26"/>
+                    <Label fx:id="heartRateVal" text="72" styleClass="vital-value" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="bpm" styleClass="vital-unit" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="Pulso" styleClass="vital-name" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                </VBox>
+                <!-- Presión -->
+                <VBox styleClass="vital-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <FontIcon iconLiteral="fas-stethoscope" iconSize="26"/>
+                    <Label fx:id="bpVal" text="118/76" styleClass="vital-value" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="mmHg" styleClass="vital-unit" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="Presión" styleClass="vital-name" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                </VBox>
+                <!-- IMC -->
+                <VBox styleClass="vital-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <FontIcon iconLiteral="fas-weight" iconSize="26"/>
+                    <Label fx:id="oxygenVal" text="-" styleClass="vital-value" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="kg/m2" styleClass="vital-unit" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="IMC" styleClass="vital-name" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                </VBox>
+                <!-- Glucosa -->
+                <VBox styleClass="vital-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <FontIcon iconLiteral="fas-tint" iconSize="26"/>
+                    <Label fx:id="glucoseVal" text="108" styleClass="vital-value" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="mg/dL" styleClass="vital-unit" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                    <Label text="Glucosa" styleClass="vital-name" maxWidth="Infinity" style="-fx-alignment: center;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- ======== ACCIONES RÁPIDAS ======== -->
+        <Label text="¿Qué quieres hacer?" styleClass="section-title"/>
+
+        <GridPane hgap="16" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            </columnConstraints>
+
+            <!-- Síntomas -->
+            <VBox styleClass="action-card" spacing="12" onMouseClicked="#onGoSymptoms"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <StackPane styleClass="action-icon-box, action-icon-blue">
+                    <FontIcon iconLiteral="fas-notes-medical" iconSize="22"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label text="Registrar síntomas" styleClass="action-card-title" wrapText="true"/>
+                    <Label text="Cómo te sientes hoy" styleClass="action-card-sub"/>
+                </VBox>
+            </VBox>
+
+            <!-- Medicamentos -->
+            <VBox styleClass="action-card" spacing="12" onMouseClicked="#onGoMeds"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <StackPane styleClass="action-icon-box, action-icon-green">
+                    <FontIcon iconLiteral="fas-pills" iconSize="22"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label text="Medicamentos" styleClass="action-card-title" wrapText="true"/>
+                    <Label text="Tus pastillas del día" styleClass="action-card-sub"/>
+                </VBox>
+            </VBox>
+
+            <!-- Comunidad -->
+            <VBox styleClass="action-card" spacing="12" onMouseClicked="#onGoCommunity"
+                  GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <StackPane styleClass="action-icon-box, action-icon-purple">
+                    <FontIcon iconLiteral="fas-users" iconSize="22"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label text="Comunidad" styleClass="action-card-title" wrapText="true"/>
+                    <Label text="Habla con otros" styleClass="action-card-sub"/>
+                </VBox>
+            </VBox>
+
+            <!-- Reportes -->
+            <VBox styleClass="action-card" spacing="12" onMouseClicked="#onGoReports"
+                  GridPane.columnIndex="3" GridPane.rowIndex="0">
+                <StackPane styleClass="action-icon-box, action-icon-yellow">
+                    <FontIcon iconLiteral="fas-chart-line" iconSize="22"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <Label text="Mis reportes" styleClass="action-card-title" wrapText="true"/>
+                    <Label text="Ver mi progreso" styleClass="action-card-sub"/>
+                </VBox>
+            </VBox>
+
+        </GridPane>
+
+        <!-- ======== RECORDATORIO MEDICAMENTO ======== -->
+        <HBox styleClass="reminder-card" alignment="CENTER_LEFT" spacing="16">
+            <FontIcon iconLiteral="fas-lightbulb" iconSize="28"/>
+            <VBox spacing="3">
+                <Label fx:id="reminderMedName" text="Metformina — 500mg" styleClass="reminder-med-name"/>
+                <Label fx:id="reminderTime" text="Próxima toma: 8:00 PM" styleClass="reminder-time"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Registrar" styleClass="btn-small" onAction="#onGoSymptoms"/>
+        </HBox>
+
+        <!-- ======== ÚLTIMAS ACTIVIDADES ======== -->
+        <VBox styleClass="card" spacing="14">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="ACTIVIDAD RECIENTE" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Ver todo" styleClass="login-link" onAction="#onSeeAllActivity"/>
+            </HBox>
+
+            <Separator/>
+            <VBox fx:id="activityList" spacing="10"/>
+
+        </VBox>
+
+    </VBox>
+</ScrollPane>
